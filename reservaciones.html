@@ -1,0 +1,167 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Solicita una reservación de viaje con TravelGo.">
+  <title>Reservaciones | TravelGo</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root { --tg-ink: #123044; --tg-teal: #087e8b; }
+    body { color: var(--tg-ink); min-height: 100vh; display: flex; flex-direction: column; }
+    .navbar { background: rgba(255,255,255,.97); }
+    .navbar-brand { color: var(--tg-teal); letter-spacing: -.04em; }
+    .btn-teal { color: #fff; background: var(--tg-teal); border-color: var(--tg-teal); }
+    .btn-teal:hover { color: #fff; background: #066873; border-color: #066873; }
+    .page-hero { color: #fff; background: linear-gradient(110deg, #102b3c, #087e8b); }
+    .reservation-card, .summary-card { border: 0; border-radius: 1rem; box-shadow: 0 12px 35px rgba(18,48,68,.1); }
+    .summary-card { background: #f5f7f5; }
+    footer { margin-top: auto; background: #102b3c; color: #d8e3e8; }
+    footer a { color: #d8e3e8; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <!-- Navegación principal -->
+  <nav class="navbar navbar-expand-lg navbar-light sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold fs-3" href="Index.html" aria-label="TravelGo, inicio">TravelGo<span class="text-warning">.</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navegacion" aria-controls="navegacion" aria-expanded="false" aria-label="Abrir o cerrar navegación"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navegacion"><ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+        <li class="nav-item"><a class="nav-link" href="Index.html">Inicio</a></li><li class="nav-item"><a class="nav-link" href="destinos.html">Destinos</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="paquetes.html">Paquetes</a></li><li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+      </ul></div>
+    </div>
+  </nav>
+
+  <!-- Encabezado de reservaciones -->
+  <header class="page-hero py-5"><div class="container py-4"><span class="badge rounded-pill text-bg-warning mb-3 px-3 py-2">Un paso más cerca</span><h1 class="display-5 fw-bold">Solicita tu reservación</h1><p class="lead mb-0">Completa tus datos para preparar tu próxima aventura.</p></div></header>
+
+  <!-- Formulario y resumen de reservación -->
+  <main class="container py-5">
+    <div class="row g-4 justify-content-center">
+      <div class="col-12 col-lg-7">
+        <section class="card reservation-card"><div class="card-body p-4 p-md-5">
+          <h2 class="h3 fw-bold mb-4">Datos del viaje</h2>
+          <div id="alertaExito" class="alert alert-success alert-dismissible fade show d-none" role="alert" aria-live="polite">
+            <strong>¡Solicitud lista!</strong> Tu reservación de prueba se preparó correctamente. No se enviaron datos ni se realizó ningún pago.
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar alerta"></button>
+          </div>
+          <form id="formularioReserva" class="needs-validation" novalidate>
+            <div class="mb-3">
+              <label for="nombreCompleto" class="form-label fw-semibold">Nombre completo</label>
+              <input type="text" class="form-control" id="nombreCompleto" name="nombreCompleto" autocomplete="name" required>
+              <div class="invalid-feedback">Escribe tu nombre completo.</div>
+            </div>
+            <div class="row g-3">
+              <div class="col-12 col-md-6 mb-1">
+                <label for="correo" class="form-label fw-semibold">Correo electrónico</label>
+                <input type="email" class="form-control" id="correo" name="correo" autocomplete="email" required>
+                <div class="invalid-feedback">Escribe un correo electrónico válido.</div>
+              </div>
+              <div class="col-12 col-md-6 mb-1">
+                <label for="telefono" class="form-label fw-semibold">Teléfono</label>
+                <input type="tel" class="form-control" id="telefono" name="telefono" autocomplete="tel" required>
+                <div class="invalid-feedback">Escribe un número de teléfono.</div>
+              </div>
+            </div>
+            <div class="mt-3 mb-3">
+              <label for="paquete" class="form-label fw-semibold">Paquete turístico</label>
+              <select class="form-select" id="paquete" name="paquete" required>
+                <option value="" selected disabled>Selecciona un paquete</option>
+                <option value="Cancun Paradise" data-price="16900">Cancun Paradise — $16,900 MXN por persona</option>
+                <option value="Japan Experience" data-price="48500">Japan Experience — $48,500 MXN por persona</option>
+                <option value="Bali in summer" data-price="39800">Bali in summer — $39,800 MXN por persona</option>
+                <option value="Los Cabos relax" data-price="18400">Los Cabos relax — $18,400 MXN por persona</option>
+                <option value="Tour of France" data-price="42300">Tour of France — $42,300 MXN por persona</option>
+                <option value="Faces of New York" data-price="36700">Faces of New York — $36,700 MXN por persona</option>
+                <option value="When in Rome" data-price="29600">When in Rome — $29,600 MXN por persona</option>
+                <option value="Tardes de Madrid" data-price="22900">Tardes de Madrid — $22,900 MXN por persona</option>
+              </select>
+              <div class="invalid-feedback">Selecciona un paquete turístico.</div>
+            </div>
+            <div class="row g-3">
+              <div class="col-12 col-md-6 mb-1">
+                <label for="fechaViaje" class="form-label fw-semibold">Fecha de viaje</label>
+                <input type="date" class="form-control" id="fechaViaje" name="fechaViaje" required>
+                <div class="invalid-feedback">Selecciona una fecha de viaje válida.</div>
+              </div>
+              <div class="col-12 col-md-6 mb-1">
+                <label for="personas" class="form-label fw-semibold">Número de personas</label>
+                <input type="number" class="form-control" id="personas" name="personas" min="1" max="20" value="1" required>
+                <div class="invalid-feedback">Indica entre 1 y 20 viajeros.</div>
+              </div>
+            </div>
+            <p class="form-text mt-3">Precios ficticios en pesos mexicanos. Esta demostración no procesa pagos ni envía los datos a un servidor.</p>
+            <button class="btn btn-teal btn-lg rounded-pill px-4 mt-2" type="submit">Preparar reservación</button>
+          </form>
+        </div></section>
+      </div>
+
+      <aside class="col-12 col-lg-4" aria-labelledby="tituloResumen">
+        <section class="card summary-card sticky-lg-top" style="top: 6rem"><div class="card-body p-4">
+          <span class="text-uppercase small fw-bold text-secondary">Tu viaje</span>
+          <h2 class="h4 fw-bold mt-2 mb-4" id="tituloResumen">Resumen de reservación</h2>
+          <dl class="row mb-0">
+            <dt class="col-5 text-secondary fw-normal">Paquete</dt><dd class="col-7 fw-semibold" id="resumenPaquete">Sin seleccionar</dd>
+            <dt class="col-5 text-secondary fw-normal">Viajeros</dt><dd class="col-7" id="resumenPersonas">1</dd>
+            <dt class="col-5 text-secondary fw-normal">Precio por persona</dt><dd class="col-7" id="resumenPrecioPersona">$0 MXN</dd>
+          </dl>
+          <hr>
+          <div class="d-flex justify-content-between align-items-center"><span class="fw-semibold">Precio total estimado</span><span class="h4 fw-bold mb-0" id="resumenTotal" aria-live="polite">$0 MXN</span></div>
+          <p class="small text-secondary mt-3 mb-0">El total es una estimación basada en el paquete y el número de viajeros.</p>
+        </div></section>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="py-4"><div class="container d-flex flex-column flex-sm-row justify-content-between gap-2 small"><span>© 2026 TravelGo. Todos los derechos reservados.</span><a href="mailto:hola@travelgo.example">hola@travelgo.example</a></div></footer>
+
+  <!-- Selección del paquete, cálculo, resumen y validación -->
+  <script>
+    const formulario = document.getElementById('formularioReserva');
+    const selectorPaquete = document.getElementById('paquete');
+    const selectorPersonas = document.getElementById('personas');
+    const selectorFecha = document.getElementById('fechaViaje');
+    const formatoMXN = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 });
+    const hoy = new Date();
+    const hoyLocal = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    selectorFecha.min = hoyLocal;
+
+    // Preselecciona el paquete recibido desde paquetes.html, si coincide con una opción.
+    const paqueteURL = new URLSearchParams(window.location.search).get('paquete');
+    if (paqueteURL) {
+      const opcion = [...selectorPaquete.options].find((item) => item.value.toLocaleLowerCase('es') === paqueteURL.trim().toLocaleLowerCase('es'));
+      if (opcion) selectorPaquete.value = opcion.value;
+    }
+
+    function actualizarResumen() {
+      const opcion = selectorPaquete.selectedOptions[0];
+      const precioPersona = Number(opcion?.dataset.price || 0);
+      const cantidad = Math.max(1, Number(selectorPersonas.value) || 1);
+      document.getElementById('resumenPaquete').textContent = opcion?.value || 'Sin seleccionar';
+      document.getElementById('resumenPersonas').textContent = String(cantidad);
+      document.getElementById('resumenPrecioPersona').textContent = formatoMXN.format(precioPersona);
+      document.getElementById('resumenTotal').textContent = formatoMXN.format(precioPersona * cantidad);
+    }
+
+    selectorPaquete.addEventListener('change', actualizarResumen);
+    selectorPersonas.addEventListener('input', actualizarResumen);
+    actualizarResumen();
+
+    formulario.addEventListener('submit', (evento) => {
+      evento.preventDefault();
+      evento.stopPropagation();
+      formulario.classList.add('was-validated');
+      if (!formulario.checkValidity()) {
+        formulario.querySelector(':invalid')?.focus();
+        return;
+      }
+      actualizarResumen();
+      const alerta = document.getElementById('alertaExito');
+      alerta.classList.remove('d-none');
+      alerta.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
