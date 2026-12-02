@@ -1,0 +1,107 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conoce los paquetes de viaje de TravelGo.">
+  <title>Paquetes | TravelGo</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root { --tg-ink: #123044; --tg-teal: #087e8b; }
+    body { color: var(--tg-ink); }
+    .navbar { background: rgba(255,255,255,.97); }
+    .navbar-brand { color: var(--tg-teal); letter-spacing: -.04em; }
+    .btn-teal { color: #fff; background: var(--tg-teal); border-color: var(--tg-teal); }
+    .btn-teal:hover { color: #fff; background: #066873; border-color: #066873; }
+    .page-hero { color: #fff; background: linear-gradient(110deg, #102b3c, #087e8b); }
+    .section-kicker { color: var(--tg-teal); font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .package-card { border: 0; border-radius: 1rem; overflow: hidden; box-shadow: 0 12px 35px rgba(18,48,68,.09); transition: transform .2s ease, box-shadow .2s ease; }
+    .package-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(18,48,68,.15); }
+    .package-card img { height: 220px; object-fit: cover; }
+    .package-meta { color: #526875; }
+    footer { background: #102b3c; color: #d8e3e8; }
+    footer a { color: #d8e3e8; text-decoration: none; }
+    footer a:hover { color: #fff; }
+  </style>
+</head>
+<body>
+  <!-- Navegación principal -->
+  <nav class="navbar navbar-expand-lg navbar-light sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold fs-3" href="Index.html" aria-label="TravelGo, inicio">TravelGo<span class="text-warning">.</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navegacion" aria-controls="navegacion" aria-expanded="false" aria-label="Abrir o cerrar navegación"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navegacion">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="Index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="destinos.html">Destinos</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="paquetes.html">Paquetes</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+          <li class="nav-item"><a class="btn btn-teal rounded-pill px-4 mt-2 mt-lg-0" href="contacto.html">Planea tu viaje</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Encabezado del catálogo -->
+  <header class="page-hero py-5">
+    <div class="container py-5">
+      <span class="badge rounded-pill text-bg-warning mb-3 px-3 py-2">Tu viaje, a tu manera</span>
+      <h1 class="display-4 fw-bold">Paquetes para vivir el mundo</h1>
+      <p class="lead mb-0 col-lg-7">Encuentra una experiencia que te inspire. Cada paquete incluye lo esencial para comenzar a planear.</p>
+    </div>
+  </header>
+
+  <!-- Catálogo de paquetes turísticos -->
+  <main class="py-5">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div><span class="section-kicker">Ideas para tu próxima aventura</span><h2 class="display-6 fw-bold mt-2 mb-0">Paquetes destacados</h2></div>
+        <a class="link-info fw-semibold text-decoration-none" href="destinos.html">Explorar destinos →</a>
+      </div>
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-3"><article class="card package-card h-100">
+          <img src="https://images.unsplash.com/photo-1510097467424-192d713fd8b2?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="Playa de agua turquesa en Cancún" loading="lazy">
+          <div class="card-body d-flex flex-column"><span class="badge text-bg-info align-self-start mb-2">Playa</span><h2 class="h5 card-title">Cancun Paradise</h2><p class="package-meta mb-2">Cancún, México · 5 días / 4 noches</p><p class="h5 fw-bold mb-3">$16,900 <span class="fs-6 fw-normal text-secondary">MXN por persona</span></p><h3 class="h6">Incluye</h3><ul class="small text-secondary ps-3 mb-4"><li>Hospedaje con desayuno</li><li>Traslados aeropuerto-hotel</li><li>Paseo en catamarán</li></ul><a class="btn btn-teal rounded-pill mt-auto" href="reservaciones.html?paquete=Cancun%20Paradise">Reservar ahora</a></div>
+        </article></div>
+        <div class="col-12 col-md-6 col-lg-3"><article class="card package-card h-100">
+          <img src="https://images.unsplash.com/photo-1540959733332-eab4deabe3f8?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="Vista urbana de Tokio" loading="lazy">
+          <div class="card-body d-flex flex-column"><span class="badge text-bg-info align-self-start mb-2">Cultura y ciudad</span><h2 class="h5 card-title">Japan Experience</h2><p class="package-meta mb-2">Tokio y Kioto, Japón · 8 días / 7 noches</p><p class="h5 fw-bold mb-3">$48,500 <span class="fs-6 fw-normal text-secondary">MXN por persona</span></p><h3 class="h6">Incluye</h3><ul class="small text-secondary ps-3 mb-4"><li>Hospedaje con desayuno</li><li>Tren bala Tokio-Kioto</li><li>Recorrido guiado en Kioto</li></ul><a class="btn btn-teal rounded-pill mt-auto" href="reservaciones.html?paquete=Japan%20Experience">Reservar ahora</a></div>
+        </article></div>
+        <div class="col-12 col-md-6 col-lg-3"><article class="card package-card h-100">
+          <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="Paisaje tropical de Bali" loading="lazy">
+          <div class="card-body d-flex flex-column"><span class="badge text-bg-info align-self-start mb-2">Playa y naturaleza</span><h2 class="h5 card-title">Bali in summer</h2><p class="package-meta mb-2">Bali, Indonesia · 7 días / 6 noches</p><p class="h5 fw-bold mb-3">$39,800 <span class="fs-6 fw-normal text-secondary">MXN por persona</span></p><h3 class="h6">Incluye</h3><ul class="small text-secondary ps-3 mb-4"><li>Hospedaje con desayuno</li><li>Traslados terrestres</li><li>Visita guiada a templos</li></ul><a class="btn btn-teal rounded-pill mt-auto" href="reservaciones.html?paquete=Bali%20in%20summer">Reservar ahora</a></div>
+        </article></div>
+        <div class="col-12 col-md-6 col-lg-3"><article class="card package-card h-100">
+          <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="Costa soleada de Los Cabos" loading="lazy">
+          <div class="card-body d-flex flex-column"><span class="badge text-bg-info align-self-start mb-2">Descanso</span><h2 class="h5 card-title">Los Cabos relax</h2><p class="package-meta mb-2">Los Cabos, México · 4 días / 3 noches</p><p class="h5 fw-bold mb-3">$18,400 <span class="fs-6 fw-normal text-secondary">MXN por persona</span></p><h3 class="h6">Incluye</h3><ul class="small text-secondary ps-3 mb-4"><li>Hotel con desayuno</li><li>Traslados aeropuerto-hotel</li><li>Paseo al Arco en barco</li></ul><a class="btn btn-teal rounded-pill mt-auto" href="reservaciones.html?paquete=Los%20Cabos%20relax">Reservar ahora</a></div>
+        </article></div>
+        <div class="col-12 col-md-6 col-lg-3"><article class="card package-card h-100">
+          <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="Torre Eiffel en París" loading="lazy">
+          <div class="card-body d-flex flex-column"><span class="badge text-bg-info align-self-start mb-2">Cultura</span><h2 class="h5 card-title">Tour of France</h2><p class="package-meta mb-2">París y Lyon, Francia · 7 días / 6 noches</p><p class="h5 fw-bold mb-3">$42,300 <span class="fs-6 fw-normal text-secondary">MXN por persona</span></p><h3 class="h6">Incluye</h3><ul class="small text-secondary ps-3 mb-4"><li>Hospedaje con desayuno</li><li>Tren París-Lyon</li><li>Tour panorámico en París</li></ul><a class="btn btn-teal rounded-pill mt-auto" href="reservaciones.html?paquete=Tour%20of%20France">Reservar ahora</a></div>
+        </article></div>
+        <div class="col-12 col-md-6 col-lg-3"><article class="card package-card h-100">
+          <img src="https://images.unsplash.com/photo-1534430480872-3498386e7856?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="Edificios de Nueva York" loading="lazy">
+          <div class="card-body d-flex flex-column"><span class="badge text-bg-info align-self-start mb-2">Ciudad</span><h2 class="h5 card-title">Faces of New York</h2><p class="package-meta mb-2">Nueva York, Estados Unidos · 6 días / 5 noches</p><p class="h5 fw-bold mb-3">$36,700 <span class="fs-6 fw-normal text-secondary">MXN por persona</span></p><h3 class="h6">Incluye</h3><ul class="small text-secondary ps-3 mb-4"><li>Hospedaje céntrico</li><li>Pase de transporte urbano</li><li>Tour guiado por Manhattan</li></ul><a class="btn btn-teal rounded-pill mt-auto" href="reservaciones.html?paquete=Faces%20of%20New%20York">Reservar ahora</a></div>
+        </article></div>
+        <div class="col-12 col-md-6 col-lg-3"><article class="card package-card h-100">
+          <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="El Coliseo de Roma" loading="lazy">
+          <div class="card-body d-flex flex-column"><span class="badge text-bg-info align-self-start mb-2">Historia</span><h2 class="h5 card-title">When in Rome</h2><p class="package-meta mb-2">Roma, Italia · 5 días / 4 noches</p><p class="h5 fw-bold mb-3">$29,600 <span class="fs-6 fw-normal text-secondary">MXN por persona</span></p><h3 class="h6">Incluye</h3><ul class="small text-secondary ps-3 mb-4"><li>Hospedaje con desayuno</li><li>Entrada al Coliseo y Foro</li><li>Recorrido a pie por el centro</li></ul><a class="btn btn-teal rounded-pill mt-auto" href="reservaciones.html?paquete=When%20in%20Rome">Reservar ahora</a></div>
+        </article></div>
+        <div class="col-12 col-md-6 col-lg-3"><article class="card package-card h-100">
+          <img src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="Panorama urbano de Madrid" loading="lazy">
+          <div class="card-body d-flex flex-column"><span class="badge text-bg-info align-self-start mb-2">Cultura</span><h2 class="h5 card-title">Tardes de Madrid</h2><p class="package-meta mb-2">Madrid, España · 4 días / 3 noches</p><p class="h5 fw-bold mb-3">$22,900 <span class="fs-6 fw-normal text-secondary">MXN por persona</span></p><h3 class="h6">Incluye</h3><ul class="small text-secondary ps-3 mb-4"><li>Hospedaje con desayuno</li><li>Visita guiada al Museo del Prado</li><li>Recorrido por el centro histórico</li></ul><a class="btn btn-teal rounded-pill mt-auto" href="reservaciones.html?paquete=Tardes%20de%20Madrid">Reservar ahora</a></div>
+        </article></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pt-5 pb-3"><div class="container"><div class="row g-4 pb-4">
+    <div class="col-12 col-md-5"><a class="text-white text-decoration-none fw-bold fs-3" href="Index.html">TravelGo<span class="text-warning">.</span></a><p class="mt-3 mb-0">Te ayudamos a descubrir nuevos lugares y disfrutar cada viaje a tu manera.</p></div>
+    <div class="col-6 col-md-3"><h2 class="h6 text-white">Explora</h2><ul class="list-unstyled lh-lg mb-0"><li><a href="Index.html">Inicio</a></li><li><a href="destinos.html">Destinos</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
+    <div class="col-6 col-md-4"><h2 class="h6 text-white">Contacto</h2><p class="mb-1">Ciudad de México, México</p><p class="mb-1"><a href="mailto:hola@travelgo.example">hola@travelgo.example</a></p><p class="mb-0"><a href="tel:+525555550123">+52 55 5555 0123</a></p></div>
+  </div><div class="border-top border-secondary pt-3 small">© 2026 TravelGo. Todos los derechos reservados.</div></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
